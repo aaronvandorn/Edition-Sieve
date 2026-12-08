@@ -8,7 +8,7 @@ async function getSettings() {
 }
 
 function saveSettings(settings) {
-  return ext.storage.local.set({ settings });
+  return ext.storage.local.set({ settings: R.overrides(settings) });
 }
 
 function applyTheme(theme) {

@@ -12,7 +12,8 @@ Search "Pride and Prejudice" on Kindle and you get dozens of $0.99 uploads label
   - **Unverified:** an unfamiliar publisher with no warning signs.
   - **Low-effort:** a self-publishing platform, no publisher at all, or spam signals in the title.
 - **Click a badge** to see the reasons behind the label, for example "+4 Trusted publisher: Penguin Classics, +2 Introduction by Tony Tanner."
-- **Hides low-effort editions** by default. You can also hide unverified ones, or sort the best editions to the top.
+- **Flags AI-generated editions** with a purple **AI** tag and lowers their score (see below).
+- **Hides low-effort editions** by default. You can also hide unverified or AI-flagged ones, or sort the best editions to the top.
 - **Product pages** get the same breakdown under the author line.
 - **Publisher lists are editable** on the options page, along with the title spam words.
 
@@ -39,8 +40,17 @@ Nothing leaves your browser. There is no server, no analytics, and no account. T
 | Translator or illustrator credit | +1 each |
 | Spam words in the title ("Annotated," "Illustrated," "Original Classic Edition"…) | −1 each, max −2 |
 | Price of $0.99 / £0.99 / €0.99 or less | −1 |
+| Title, description or credits say AI made it ("AI-illustrated," "ChatGPT," "Midjourney"…) | −3 · AI |
+| Description reads like chatbot text: 3–4 stock phrases ("delve," "rich tapestry," "testament to"…) / 5 or more | −1 / −2 · AI |
+| Audiobook edition uses Amazon's AI narration (Virtual Voice) | −1 · AI |
 
-Credits cap at +4. Title and price penalties are skipped for trusted publishers. Totals: **4+** Scholarly, **1 to 3** Publisher, **−1 to 0** Unverified, **−2 or less** Low-effort.
+Credits cap at +4. Title, price and the softer AI signals (chatbot phrasing, Virtual Voice) are skipped for trusted publishers, since real publishers write florid blurbs too. An outright AI disclosure counts against everyone. Totals: **4+** Scholarly, **1 to 3** Publisher, **−1 to 0** Unverified, **−2 or less** Low-effort.
+
+### AI detection
+
+Amazon asks self-publishers whether a book is AI-generated but doesn't show the answer to shoppers, so the extension looks for visible hallmarks instead: listings that say outright they used AI, AI tools credited as contributors, descriptions stacked with stock chatbot phrasing or emoji, and AI-narrated audiobook editions. One or two stock phrases aren't enough, because human copywriters use them too. Any AI signal adds the AI tag. Both word lists are editable on the options page.
+
+This catches the obvious cases, not all of them. An AI-written book with a plain description and no disclosure will get through.
 
 Supported stores are amazon.com, .ca, .co.uk, .com.au, .in and .ie.
 
@@ -69,7 +79,7 @@ There is no build step. The extension is plain files:
 
 ```
 manifest.json
-src/rules.js      scoring + default publisher lists (pure functions)
+src/rules.js      scoring, AI hallmarks + default word lists (pure functions)
 src/parse.js      reads Amazon's product and search markup
 src/content.js    badges, background lookups, cache, floating panel
 src/content.css   badge styles

@@ -1,5 +1,5 @@
 (async () => {
-  const LISTS = ['trusted', 'known', 'blocked', 'titleFlags'];
+  const LISTS = ['trusted', 'known', 'blocked', 'titleFlags', 'aiTerms', 'aiPhrases'];
   const status = document.getElementById('status');
   const conc = document.getElementById('concurrency');
 

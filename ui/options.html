@@ -31,6 +31,8 @@
         <li><b>−2</b> no publisher listed, or the publisher is just the author's name</li>
         <li><b>+2</b> each for an introduction, editor, notes, foreword or afterword credit · <b>+1</b> translator or illustrator (credits cap at +4)</li>
         <li><b>−1</b> per spam word in the title, up to −2, and <b>−1</b> for a price of 99¢ or less (skipped for trusted publishers)</li>
+        <li><b>−3</b> the title, description or credits say AI made it (applies to every publisher)</li>
+        <li><b>−1</b> 3–4 chatbot phrases in the description · <b>−2</b> 5 or more · <b>−1</b> AI-narrated (Virtual Voice) audiobook (skipped for trusted publishers)</li>
         <li>Totals: <b>4+</b> Scholarly · <b>1–3</b> Publisher · <b>−1–0</b> Unverified · <b>−2 or less</b> Low-effort</li>
       </ul>
       <p>One entry per line. Matching ignores case and punctuation and works on whole words, so “Penguin Classics” matches “Penguin Classics; Reprint edition.”</p>
@@ -55,6 +57,16 @@
         <h2><i style="background:var(--muted)"></i>Title spam words</h2>
         <p>Words that count against editions from unfamiliar publishers.</p>
         <textarea id="titleFlags" spellcheck="false"></textarea>
+      </section>
+      <section class="card">
+        <h2><i style="background:var(--ai)"></i>AI disclosures</h2>
+        <p>Words that mean the listing admits AI made it. Checked in the title, description and credits.</p>
+        <textarea id="aiTerms" spellcheck="false"></textarea>
+      </section>
+      <section class="card">
+        <h2><i style="background:var(--ai)"></i>Chatbot phrasing</h2>
+        <p>Stock AI-writing phrases. Three or more in one description add the AI tag.</p>
+        <textarea id="aiPhrases" spellcheck="false"></textarea>
       </section>
     </div>
     <section class="card bar">

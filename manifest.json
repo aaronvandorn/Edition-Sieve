@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Edition Sieve",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Sorts real, edited editions of classic books from low-effort public-domain uploads on Amazon and the Kindle store.",
   "icons": {
     "16": "icons/icon-16.png",

@@ -151,8 +151,14 @@
     if (!titleEl && !hasDetails) return null;
     let series = detailValue(doc, 'Series');
     if (!series) series = text(doc.querySelector('#seriesBulletWidget_feature_div, #seriesTitle_feature_div'));
+    const descEl = doc.querySelector(
+      '#bookDescription_feature_div .a-expander-content, #bookDescription_feature_div noscript, #bookDescription_feature_div, #productDescription, #editorialReviews_feature_div');
+    const swatches = doc.querySelectorAll('#tmmSwatches, #MediaMatrix, #formats, #twister, [id^="tmm-grid-swatch-AUDIO"]');
+    const virtualVoice = [...swatches].some(el => /virtual voice/i.test(el.textContent));
     return {
       title: text(titleEl),
+      description: text(descEl).slice(0, 2000),
+      virtualVoice,
       publisher: cleanPublisher(detailValue(doc, 'Publisher')),
       series: cleanSeries(series),
       contributors: parseContributors(doc),

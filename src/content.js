@@ -11,7 +11,7 @@
 
   const CACHE_PREFIX = 'ed:' + location.hostname + ':';
   const CACHE_TTL = 30 * 24 * 3600 * 1000;
-  const CACHE_VERSION = 1;
+  const CACHE_VERSION = 2;
   const DELAY_MS = 450;
 
   // Firefox content scripts have a page-context fetch that sends the page's cookies.
@@ -80,7 +80,10 @@
   }
 
   function cachePut(asin, info) {
-    const slim = { title: info.title, publisher: info.publisher, series: info.series, contributors: info.contributors };
+    const slim = {
+      title: info.title, publisher: info.publisher, series: info.series, contributors: info.contributors,
+      description: info.description, virtualVoice: info.virtualVoice
+    };
     return store.set({ [CACHE_PREFIX + asin]: { v: CACHE_VERSION, t: Date.now(), info: slim } });
   }
 
@@ -164,7 +167,8 @@
       el('span', { class: 'es-led' }),
       el('span', { class: 'es-brand', text: 'Edition' }),
       el('span', { class: 'es-label', text: label }),
-      r ? el('span', { class: 'es-score', text: (r.score > 0 ? '+' : '') + r.score }) : null
+      r ? el('span', { class: 'es-score', text: (r.score > 0 ? '+' : '') + r.score }) : null,
+      r && r.ai ? el('span', { class: 'es-ai', text: 'AI', title: 'Shows signs of AI-generated content' }) : null
     ]);
     const body = el('div', { class: 'es-body' });
     if (r) {
@@ -179,7 +183,7 @@
       ]));
       const list = el('ul', { class: 'es-reasons' });
       for (const reason of r.reasons) {
-        list.appendChild(el('li', { 'data-sign': reason.delta > 0 ? 'pos' : reason.delta < 0 ? 'neg' : 'zero' }, [
+        list.appendChild(el('li', Object.assign({ 'data-sign': reason.delta > 0 ? 'pos' : reason.delta < 0 ? 'neg' : 'zero' }, reason.ai ? { 'data-ai': '' } : {}), [
           el('span', { class: 'es-delta', text: reason.delta > 0 ? '+' + reason.delta : String(reason.delta) }),
           el('span', { text: reason.text })
         ]));
@@ -214,7 +218,8 @@
   function shouldHide(item) {
     if (!settings.enabled || showHidden || item.kind !== 'search' || !item.result) return false;
     return (settings.hideLow && item.result.tier === 'low') ||
-      (settings.hideUnverified && item.result.tier === 'unverified');
+      (settings.hideUnverified && item.result.tier === 'unverified') ||
+      (settings.hideAI && item.result.ai);
   }
 
   function applyVisibility(item) {
@@ -321,9 +326,11 @@
           <span data-tier="publisher"><i></i>Publisher <b class="mono" data-out="publisher">0</b></span>
           <span data-tier="unverified"><i></i>Unverified <b class="mono" data-out="unverified">0</b></span>
           <span data-tier="low"><i></i>Low-effort <b class="mono" data-out="low">0</b></span>
+          <span data-tier="ai"><i></i>AI-flagged <b class="mono" data-out="ai">0</b></span>
         </div>
         <label class="sw"><input type="checkbox" data-set="hideLow"><span>Hide low-effort</span></label>
         <label class="sw"><input type="checkbox" data-set="hideUnverified"><span>Hide unverified</span></label>
+        <label class="sw"><input type="checkbox" data-set="hideAI"><span>Hide AI-flagged</span></label>
         <label class="sw"><input type="checkbox" data-set="sortGood"><span>Best editions first</span></label>
         <div class="btns">
           <button data-act="peek">Show hidden</button>
@@ -337,7 +344,7 @@
       const key = e.target.getAttribute('data-set');
       if (!key) return;
       settings[key] = e.target.checked;
-      store.set({ settings });
+      store.set({ settings: R.overrides(settings) });
     });
     wrap.addEventListener('click', e => {
       const act = e.target.getAttribute && e.target.getAttribute('data-act');
@@ -364,12 +371,12 @@
   function updatePanel() {
     if (!panel) return;
     const q = s => panel.root.querySelector(s);
-    const counts = { scholarly: 0, publisher: 0, unverified: 0, low: 0 };
+    const counts = { scholarly: 0, publisher: 0, unverified: 0, low: 0, ai: 0 };
     let hidden = 0, done = 0, total = 0;
     for (const i of items.values()) {
       if (i.kind !== 'search') continue;
       total++;
-      if (i.result) { counts[i.result.tier]++; done++; }
+      if (i.result) { counts[i.result.tier]++; done++; if (i.result.ai) counts.ai++; }
       if (i.status === 'error') done++;
       if (i.el.classList.contains('es-hidden')) hidden++;
     }

@@ -5,14 +5,14 @@
 
 :root{
   --bg:#161814;--panel:#21241e;--well:#10120e;--line:#3a3f34;--ink:#ece5d3;--muted:#9c9d89;
-  --accent:#f2b648;--teal:#80c7b5;--alert:#e5553f;--on-accent:#161814;--shadow:rgba(0,0,0,.5);
+  --accent:#f2b648;--teal:#80c7b5;--alert:#e5553f;--on-accent:#161814;--shadow:rgba(0,0,0,.5);--ai:#c39be0;
   --ui:'Archivo Narrow','Arial Narrow','Roboto Condensed',sans-serif;
   --mono:'Space Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
   color-scheme:dark;
 }
 :root[data-theme="light"]{
   --bg:#eef2f6;--panel:#ffffff;--well:#dde3ea;--line:#c4ccd6;--ink:#1f2733;--muted:#64707f;
-  --accent:#3b76b3;--teal:#157f78;--alert:#c0392b;--on-accent:#ffffff;--shadow:rgba(30,41,59,.18);
+  --accent:#3b76b3;--teal:#157f78;--alert:#c0392b;--on-accent:#ffffff;--shadow:rgba(30,41,59,.18);--ai:#7a4fa3;
   color-scheme:light;
 }
 *{box-sizing:border-box}

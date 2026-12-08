@@ -70,3 +70,26 @@ exports.searchPage = `<!doctype html><html><head></head><body>
   ${result('B0NOPUB001', 'Moby Dick', '$2.99')}
   ${result('B0BROKEN01', 'Some Book', '$4.99')}
 </div></body></html>`;
+
+exports.aiProduct = `<!doctype html><html><body>
+<span id="productTitle">Jane Eyre (AI-Illustrated Deluxe Edition)</span>
+<div id="bylineInfo"><span class="author"><a href="#">Charlotte Brontë</a>
+  <span class="contribution"><span>(Author)</span></span></span></div>
+<div id="tmmSwatches"><ul><li><span>Audible Audiobook</span><span>Virtual Voice</span></li></ul></div>
+<div id="bookDescription_feature_div"><div class="a-expander-content"><span>
+✨ Embark on an unforgettable journey with this timeless masterpiece! Delve into the rich tapestry of
+Victorian England. Whether you're a lifelong reader or new to the classics, this meticulously crafted
+edition is a testament to Brontë's enduring legacy. 📚</span></div></div>
+<div id="detailBullets_feature_div"><ul>
+  <li><span class="a-list-item"><span class="a-text-bold">Publisher &rlm; : &lrm;</span> <span>Golden Quill House (May 2, 2024)</span></span></li>
+</ul></div>
+</body></html>`;
+
+exports.blurbyPenguin = `<!doctype html><html><body>
+<span id="productTitle">Jane Eyre (Penguin Classics)</span>
+<div id="bylineInfo"><span class="author"><a href="#">Charlotte Brontë</a><span class="contribution"><span>(Author),</span></span></span>
+ <span class="author"><a href="#">Stevie Davies</a><span class="contribution"><span>(Introduction)</span></span></span></div>
+<div id="bookDescription_feature_div"><div class="a-expander-content"><span>
+A timeless masterpiece and a testament to Brontë's enduring legacy: delve into this captivating tale of an orphan governess.</span></div></div>
+<div id="rpi-attribute-book_details-publisher"><div class="rpi-attribute-label"><span>Publisher</span></div><div class="rpi-attribute-value"><span>Penguin Classics</span></div></div>
+</body></html>`;

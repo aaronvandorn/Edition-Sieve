@@ -110,6 +110,50 @@ test('custom lists from settings are respected', () => {
   assert.strictEqual(r.tier, 'scholarly');
 });
 
+/* ---------- AI hallmarks ---------- */
+
+test('parses description and Virtual Voice', () => {
+  const info = P.parseProductDoc(doc(F.aiProduct));
+  assert.ok(/Embark on an unforgettable journey/.test(info.description));
+  assert.strictEqual(info.virtualVoice, true);
+  assert.strictEqual(P.parseProductDoc(doc(F.penguinProduct)).virtualVoice, false);
+});
+
+test('AI-disclosed, chatbot-blurbed edition is flagged and Low-effort', () => {
+  const r = R.score(P.parseProductDoc(doc(F.aiProduct)));
+  assert.ok(r.ai);
+  assert.strictEqual(r.tier, 'low');
+  const ai = r.reasons.filter(x => x.ai).map(x => x.delta);
+  assert.deepStrictEqual(ai, [-3, -2, -1]);
+});
+
+test('trusted publisher with a florid blurb is not AI-flagged', () => {
+  const r = R.score(P.parseProductDoc(doc(F.blurbyPenguin)));
+  assert.ok(!r.ai);
+  assert.strictEqual(r.tier, 'scholarly');
+});
+
+test('one or two stock phrases are not enough', () => {
+  const r = R.score({ title: 'Emma', publisher: 'Fernwood House', description: 'A captivating tale and a testament to wit.' });
+  assert.ok(!r.ai);
+});
+
+test('AI tool credited as contributor counts as disclosure', () => {
+  const r = R.score({ title: 'Emma', publisher: 'Penguin Classics', contributors: [{ name: 'Midjourney', role: 'Illustrator' }] });
+  assert.ok(r.ai);
+  assert.ok(r.reasons.some(x => x.delta === -3));
+});
+
+test('"AI" inside ordinary words does not trigger', () => {
+  const r = R.score({ title: 'The Rainbow (Illustrated)', publisher: 'Fernwood House', description: 'Said the captain, a fair maiden.' });
+  assert.ok(!r.ai);
+});
+
+test('overrides() stores only changes from defaults', () => {
+  const o = R.overrides(Object.assign({}, R.DEFAULTS, { hideAI: true }));
+  assert.deepStrictEqual(o, { hideAI: true });
+});
+
 /* ---------- content script end-to-end ---------- */
 
 function bootContent(url, html, pages, initialStore = {}) {
@@ -214,6 +258,26 @@ test('product page gets an open badge under the byline', async () => {
   assert.ok(badge && badge.open);
   assert.strictEqual(badge.dataset.tier, 'scholarly');
   assert.ok(!d.getElementById('edition-sieve-panel'));
+});
+
+test('search page shows AI tag and hide-AI works', async () => {
+  const html = F.searchPage.replace('B0BROKEN01', 'B0AIBOOK01');
+  const pages = { B0SPAM0001: F.spamProduct, B002RI99IM: F.penguinProduct, B0NOPUB001: F.noPublisherProduct, B0AIBOOK01: F.aiProduct };
+  const { w, d } = bootContent('https://www.amazon.com/s?k=x', html, pages,
+    { settings: { hideLow: false } });
+  await settle(d, 4);
+  assert.ok(d.querySelector('[data-asin="B0AIBOOK01"] .es-ai'));
+  assert.ok(!d.querySelector('[data-asin="B002RI99IM"] .es-ai'));
+  assert.ok(!d.querySelector('[data-asin="B0AIBOOK01"]').classList.contains('es-hidden'));
+  const root = d.getElementById('edition-sieve-panel').shadowRoot;
+  assert.strictEqual(root.querySelector('[data-out="ai"]').textContent, '1');
+  const box = root.querySelector('[data-set="hideAI"]');
+  box.checked = true;
+  box.dispatchEvent(new w.Event('change', { bubbles: true }));
+  await wait(50);
+  assert.ok(d.querySelector('[data-asin="B0AIBOOK01"]').classList.contains('es-hidden'));
+  const saved = (await w.chrome.storage.local.get('settings')).settings;
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(saved)), { hideLow: false, hideAI: true });
 });
 
 test('cached lookups are reused without fetching', async () => {
