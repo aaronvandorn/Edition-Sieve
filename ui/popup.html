@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Edition Sieve</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body{width:300px}
+  main{padding:12px;display:grid;gap:10px}
+  .row{display:flex;gap:6px}
+  .row > *{flex:1}
+  .legend{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .legend i{width:8px;height:8px;border-radius:50%;flex:none}
+</style>
+</head>
+<body>
+  <header class="brand">
+    <span class="led" id="led"></span>
+    <h1>Edition Sieve</h1>
+    <button class="ghost" id="theme">☀ Light</button>
+  </header>
+  <main>
+    <section class="card">
+      <label class="sw"><input type="checkbox" data-set="enabled"><span>On</span></label>
+      <label class="sw"><input type="checkbox" data-set="hideLow"><span>Hide low-effort editions</span></label>
+      <label class="sw"><input type="checkbox" data-set="hideUnverified"><span>Hide unverified editions</span></label>
+      <label class="sw"><input type="checkbox" data-set="sortGood"><span>Best editions first</span></label>
+    </section>
+    <section class="card legend">
+      <span><i style="background:var(--teal)"></i>Scholarly: trusted imprint, often with intro or notes</span>
+      <span><i style="background:var(--accent)"></i>Publisher: a real edition from a known house</span>
+      <span><i style="background:var(--muted)"></i>Unverified: unfamiliar publisher</span>
+      <span><i style="background:var(--alert)"></i>Low-effort: self-published or spam signals</span>
+    </section>
+    <div class="counter" id="cache">— saved lookups</div>
+    <div class="row">
+      <button id="lists">Publisher lists</button>
+      <button id="clear">Clear lookups</button>
+    </div>
+  </main>
+<script src="../src/rules.js"></script>
+<script src="common.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

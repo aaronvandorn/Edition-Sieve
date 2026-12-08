@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Edition Sieve — Publisher lists</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card p{margin:0 0 8px;color:var(--muted);font-size:13px}
+  .card h2{margin:0 0 4px;font-size:15px;letter-spacing:.1em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+  .card h2 i{width:8px;height:8px;border-radius:50%}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .bar .status{flex:1}
+  .how{font-size:14px;color:var(--ink)}
+  .how li{margin:3px 0}
+  .how b{font-family:var(--mono);font-weight:400;color:var(--accent)}
+</style>
+</head>
+<body>
+  <header class="brand">
+    <span class="led"></span>
+    <h1>Edition Sieve · Publisher lists</h1>
+    <button class="ghost" id="theme">☀ Light</button>
+  </header>
+  <main>
+    <section class="card how">
+      <div class="sect">How editions are scored</div>
+      <ul>
+        <li><b>+4</b> publisher or series is on the Trusted list · <b>+1</b> on the Reprint list · <b>−4</b> on the Self-publishing list</li>
+        <li><b>−2</b> no publisher listed, or the publisher is just the author's name</li>
+        <li><b>+2</b> each for an introduction, editor, notes, foreword or afterword credit · <b>+1</b> translator or illustrator (credits cap at +4)</li>
+        <li><b>−1</b> per spam word in the title, up to −2, and <b>−1</b> for a price of 99¢ or less (skipped for trusted publishers)</li>
+        <li>Totals: <b>4+</b> Scholarly · <b>1–3</b> Publisher · <b>−1–0</b> Unverified · <b>−2 or less</b> Low-effort</li>
+      </ul>
+      <p>One entry per line. Matching ignores case and punctuation and works on whole words, so “Penguin Classics” matches “Penguin Classics; Reprint edition.”</p>
+    </section>
+    <div class="grid">
+      <section class="card">
+        <h2><i style="background:var(--teal)"></i>Trusted</h2>
+        <p>Publishers and series that edit and annotate their classics.</p>
+        <textarea id="trusted" spellcheck="false"></textarea>
+      </section>
+      <section class="card">
+        <h2><i style="background:var(--accent)"></i>Reprint</h2>
+        <p>Real publishers with light or no editorial material.</p>
+        <textarea id="known" spellcheck="false"></textarea>
+      </section>
+      <section class="card">
+        <h2><i style="background:var(--alert)"></i>Self-publishing</h2>
+        <p>Platforms that mark an upload rather than an edition.</p>
+        <textarea id="blocked" spellcheck="false"></textarea>
+      </section>
+      <section class="card">
+        <h2><i style="background:var(--muted)"></i>Title spam words</h2>
+        <p>Words that count against editions from unfamiliar publishers.</p>
+        <textarea id="titleFlags" spellcheck="false"></textarea>
+      </section>
+    </div>
+    <section class="card bar">
+      <label for="concurrency">Product pages read at once</label>
+      <input type="number" id="concurrency" min="1" max="4" step="1">
+      <span class="status" id="status"></span>
+      <button id="reset">Reset to defaults</button>
+      <button class="primary" id="save">Save</button>
+    </section>
+  </main>
+<script src="../src/rules.js"></script>
+<script src="common.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

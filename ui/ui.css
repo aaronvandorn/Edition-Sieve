@@ -1,0 +1,54 @@
+/* Popup + options page. Tape Loop Deck console look, light by default (dark via the toggle). */
+@font-face{font-family:'Archivo Narrow';font-weight:400 700;font-display:swap;src:url('../fonts/archivo-narrow.woff2') format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url('../fonts/space-mono-400.woff2') format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url('../fonts/space-mono-700.woff2') format('woff2')}
+
+:root{
+  --bg:#161814;--panel:#21241e;--well:#10120e;--line:#3a3f34;--ink:#ece5d3;--muted:#9c9d89;
+  --accent:#f2b648;--teal:#80c7b5;--alert:#e5553f;--on-accent:#161814;--shadow:rgba(0,0,0,.5);
+  --ui:'Archivo Narrow','Arial Narrow','Roboto Condensed',sans-serif;
+  --mono:'Space Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#eef2f6;--panel:#ffffff;--well:#dde3ea;--line:#c4ccd6;--ink:#1f2733;--muted:#64707f;
+  --accent:#3b76b3;--teal:#157f78;--alert:#c0392b;--on-accent:#ffffff;--shadow:rgba(30,41,59,.18);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 var(--ui)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+.brand{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand h1{flex:1;margin:0;font-weight:700;font-size:20px;letter-spacing:.12em;text-transform:uppercase;line-height:1}
+.led{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 7px var(--accent);flex:none}
+.led.off{background:var(--muted);box-shadow:none}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.sect{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+
+.sw{display:flex;align-items:center;gap:10px;cursor:pointer;padding:4px 0}
+.sw input{appearance:none;margin:0;width:32px;height:17px;border-radius:9px;background:var(--well);
+  border:1px solid var(--line);position:relative;cursor:pointer;flex:none}
+.sw input::after{content:'';position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;
+  background:var(--muted);transition:transform .12s}
+.sw input:checked{border-color:var(--accent)}
+.sw input:checked::after{transform:translateX(15px);background:var(--accent);box-shadow:0 0 5px var(--accent)}
+.sw small{display:block;color:var(--muted);font-size:12px}
+
+button,.btn{font:600 13px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
+  background:var(--well);border:1px solid var(--line);border-radius:4px;padding:7px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.ghost{background:none;border-color:transparent;color:var(--muted);padding:4px 6px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.counter{background:var(--well);border:1px solid var(--line);border-radius:4px;padding:6px 10px;color:var(--accent);
+  font:13px var(--mono);letter-spacing:.06em}
+.status{font:12px var(--mono);color:var(--accent);min-height:1.2em}
+
+textarea,input[type=number]{width:100%;background:var(--well);color:var(--ink);border:1px solid var(--line);
+  border-radius:4px;padding:8px;font:12px/1.5 var(--mono)}
+textarea{min-height:220px;resize:vertical}
+input[type=number]{width:80px}
